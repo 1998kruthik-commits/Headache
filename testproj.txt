@@ -1,0 +1,300 @@
+Project 1 – NaukriAutomator
+Project Overview
+Project Name
+
+NaukriAutomator – Desktop Automation Tool
+
+Team
+6 Members
+
+Duration
+27 July – 15 August (3 Weeks)
+
+Objective
+Develop a Windows desktop application to automate Naukri profile updates for multiple job seekers, reducing manual effort and improving recruiter visibility.
+
+Slide 2 – Business Problem
+Current Challenges
+Manual login for every account
+Manual resume upload
+Manual profile update
+Time-consuming (2–3 minutes per account)
+Human errors
+Difficult to manage bulk accounts
+Business Impact
+500 accounts ≈ 25 hours of manual work
+
+Slide 3 – Proposed Solution (POC)
+POC Objective
+Develop a desktop application that:
+
+Reads candidate details from Excel
+Finds resumes automatically
+Logs into Naukri
+Updates profile
+Uploads resume
+Generates execution reports
+
+POC Scope
+
+In Scope
+Excel upload
+Login automation
+Resume upload
+Report generation
+
+Out of Scope
+CAPTCHA solving
+OTP automation
+Parallel execution
+
+Slide 4 – Technology Stack
+Layer	Technology
+Frontend	React + Vite
+Desktop	Electron
+Backend	Spring Boot
+Language	Java 17
+Automation	Playwright
+Browser	Chromium
+Build	Maven
+Communication	REST + WebSocket
+Reports	JSON, CSV, Logs
+
+Why this stack?
+
+Open source
+Low cost
+Enterprise support
+Easy maintenance
+
+Cost
+
+| Azure Resource            | Purpose                       | Estimated Cost (₹/Month) |
+| ------------------------- | ----------------------------- | -----------------------: |
+| Resource Group            | Logical grouping              |                     Free |
+| Key Vault                 | Secrets & Credentials         |                 ₹100–300 |
+| Storage Account           | Resume storage, logs, reports |                 ₹200–500 |
+| Azure Monitor             | Monitoring & Metrics          |                 ₹300–800 |
+| Log Analytics             | Log collection                |               ₹500–1,500 |
+| Notification Hub          | Email/Push notifications      |           ₹0–500 (Basic) |
+| Azure DevOps *(Optional)* | Boards, Repos, Pipelines      |     Free (up to 5 users) |
+
+Total Estimated Cost
+Development Environment: ₹2,500 – ₹3,500/month
+Production Environment: ₹5,000 – ₹10,000+/month (depending on usage and scale)
+
+Slide 5 – Architecture & Workflow
+Architecture
+React UI
+      │
+Electron
+      │
+REST + WebSocket
+      │
+Spring Boot
+      │
+Playwright
+      │
+Chromium
+      │
+Naukri Website
+
+Workflow
+Upload Excel
+↓
+Select Resume Folder
+↓
+Enter Password
+↓
+Click Start
+↓
+Automation
+↓
+Reports Generated
+
+Slide 6 – Agile Planning
+Product Backlog
+Excel Upload
+Login
+Resume Upload
+Headline Update
+Logout
+Reports
+
+
+Epics
+Epic 1
+Desktop Application
+
+Epic 2
+Authentication
+
+Epic 3
+Resume Management
+
+Epic 4
+Automation
+
+Epic 5
+Reporting
+
+User Stories
+Story 1
+As an HR executive, I want to upload an Excel file so that I can process multiple candidates.
+
+Story 2
+As an HR executive, I want the application to automatically upload resumes.
+
+Story 3
+As an HR executive, I want execution reports after every run.
+
+Slide 7 – Sprint Plan
+Sprint	Duration	Deliverables
+Sprint 1	27 Jul – 2 Aug	Planning, UI, Backend Setup
+Sprint 2	3 Aug – 9 Aug	Automation, Integration
+Sprint 3	10 Aug – 15 Aug	Testing, Documentation, Demo
+Team Allocation
+Member	Responsibility
+Kruthik	    Backend
+Swetha	    Frontend
+Harshitha	Automation
+Shridevi	Testing
+Uzair	    Documentation
+Srushti 	Integration & Demo
+
+Slide 8 – POC Demo
+Demo Flow
+Launch Application
+↓
+Upload Excel
+↓
+Select Resume Folder
+↓
+Enter Password
+↓
+Click Start
+↓
+Browser Opens
+↓
+Login
+↓
+Update Profile
+↓
+Upload Resume
+↓
+Logout
+↓
+Generate Reports
+
+Slide 9 – Deliverables
+Application
+Windows Desktop EXE
+Reports
+report.json
+report.csv
+Execution Logs
+Documentation
+Architecture
+User Guide
+Testing Report
+
+
+Slide 10 – Challenges & Future Enhancements
+Challenges
+CAPTCHA
+OTP
+Dynamic Naukri DOM changes
+Browser stability
+Mitigation
+Manual login mode
+Retry mechanism
+Detailed logging
+Selector validation
+
+Future Enhancements
+Parallel account processing
+Scheduler
+Email notifications
+Dashboard
+Linux/macOS support
+Secure credential storage
+
+
+for sprint 7 
+
+| Sprint       | Duration            | Objectives                                                         | Deliverables                                                                                                 |
+| ------------ | ------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| **Sprint 1** | **27 Jul – 2 Aug**  | Project planning, environment setup, UI design, backend foundation | Requirements finalized, UI wireframes, backend APIs skeleton, project setup, Git repository, database schema |
+| **Sprint 2** | **3 Aug – 9 Aug**   | Feature development, automation, integration                       | Frontend screens completed, backend APIs implemented, automation scripts, frontend-backend integration       |
+| **Sprint 3** | **10 Aug – 15 Aug** | Testing, bug fixing, documentation, deployment & demo              | Testing completed, defects fixed, user guide, deployment, final presentation & demo                          |
+
+| Team Member                      | Sprint 1                                                           | Sprint 2                                                  | Sprint 3                                                   |
+| -------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------- | ---------------------------------------------------------- |
+| **Kruthik (Backend)**            | Project structure, database design, REST API design, backend setup | Implement APIs, authentication, business logic, bug fixes | API optimization, deployment support, production fixes     |
+| **Swetha (Frontend)**            | UI wireframes, React/Angular setup, reusable components            | Develop screens, API integration, validations             | UI bug fixes, responsive testing, demo support             |
+| **Harshitha (Automation)**       | Automation framework setup, environment configuration              | Develop automation scripts, execute regression suite      | Final automation execution, reports, CI/CD validation      |
+| **Shridevi (Testing)**           | Prepare test plan, test cases, test scenarios                      | Functional testing, integration testing, defect reporting | Regression testing, UAT support, sign-off                  |
+| **Uzair (Documentation)**        | Prepare SRS, architecture diagrams, API documentation template     | Update technical documentation, user guide, release notes | Final documentation, project report, presentation material |
+| **Srushti (Integration & Demo)** | CI/CD pipeline setup, environment preparation                      | Integrate frontend & backend, deployment validation       | Final deployment, demo preparation, client presentation    |
+
+Sprint 1 Deliverables
+Requirement gathering
+Sprint planning
+Git repository setup
+Project architecture
+Database design
+Backend project initialization
+Frontend project initialization
+UI wireframes/mockups
+Test plan
+Documentation template
+CI/CD pipeline setup
+
+Sprint 2 Deliverables
+Backend API development
+Frontend feature implementation
+Database integration
+Authentication/Login
+Automation scripts
+API integration
+Functional testing
+Bug fixing
+Documentation updates
+
+Sprint 3 Deliverables
+Regression testing
+Performance & integration testing
+Bug fixes
+Final documentation
+Deployment
+User Acceptance Testing (UAT)
+Project demonstration
+Project handover
+Sprint retrospective
+Expected Outcome After 3 Sprints
+
+Sprint 1
+│
+├── Project Planning
+├── UI Design
+├── Backend Setup
+├── Database Design
+└── Environment Ready
+        │
+        ▼
+Sprint 2
+│
+├── Feature Development
+├── API Development
+├── Frontend Development
+├── Automation
+└── Integration
+        │
+        ▼
+Sprint 3
+│
+├── Testing
+├── Bug Fixes
+├── Documentation
+├── Deployment
+└── Final Demo
