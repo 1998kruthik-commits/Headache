@@ -1,0 +1,23 @@
+```yaml
+trigger: none
+
+schedules:
+- cron: "0 10 * * *"
+  displayName: Daily Run at 10:00 AM UTC
+  branches:
+    include:
+      - main
+  always: true
+
+pool:
+  name: project_test
+  demands:
+    - Agent.Name -equals Test
+
+steps:
+- script: |
+    echo "Scheduled pipeline execution"
+    echo "Current Date and Time:"
+    date
+  displayName: 'Verify Scheduled Run'
+```
