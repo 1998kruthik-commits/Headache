@@ -6,7 +6,7 @@ pool:
     - Agent.Name -equals Test
 
 variables:
-- group: storage-vg
+- group: Test1
 
 stages:
 - stage: CopyStage
