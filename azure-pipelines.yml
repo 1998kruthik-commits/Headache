@@ -22,7 +22,7 @@ stages:
     - task: AzureFileCopy@6
       displayName: StorageAccountFileTransfer
       inputs:
-        SourcePath: '$(Build.SourcesDirectory)\Azure-devops-class1.txt'
+        SourcePath: '$(Build.SourcesDirectory)\Azure-devops-class6.txt'
         azureSubscription: 'Test-practice'
         Destination: 'AzureBlob'
         storage: '$(storageaccountname)'
