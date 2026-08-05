@@ -17,8 +17,8 @@ pool:
     - Agent.Name -equals Test
 
 steps:
-- script: |
-    echo "Scheduled pipeline execution"
-    echo "Current Date and Time:"
-    date
-  displayName: "Verify Scheduled Run"
+- powershell: |
+    Write-Host "Scheduled pipeline execution"
+    Write-Host "Current Date and Time:"
+    Get-Date
+  displayName: 'Verify Scheduled Run'
