@@ -2,7 +2,7 @@
 trigger: none
 
 schedules:
-- cron: "0 10 * * *"
+- cron: "* * * * *"
   displayName: Daily Run at 10:00 AM UTC
   branches:
     include:
