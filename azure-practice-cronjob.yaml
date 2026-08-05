@@ -4,7 +4,7 @@ trigger:
       - Dev
 
 schedules:
-- cron: "* * * * *"
+- cron: "* 10 * * *"
   displayName: "Run Every Minute"
   branches:
     include:
