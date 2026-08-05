@@ -12,7 +12,7 @@ steps:
 - task: AzureFileCopy@6
   displayName: 'Copy Folder to Azure Blob Storage'
   inputs:
-    SourcePath: '$(Build.SourcesDirectory)/Documents'
+    SourcePath: '$(Build.SourcesDirectory)'
     azureSubscription: 'Test-practice'
     Destination: 'AzureBlob'
     storage: 'testpractice1'
