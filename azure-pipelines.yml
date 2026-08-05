@@ -1,0 +1,29 @@
+trigger: none
+
+pool:
+  name: project_test
+  demands:
+    - Agent.Name -equals Test
+
+variables:
+- group: storage-vg
+
+stages:
+- stage: CopyStage
+  displayName: Copy Files to Azure Blob
+
+  jobs:
+  - job: AzureBlobCopyJob
+    displayName: Copy File
+
+    steps:
+    - checkout: self
+
+    - task: AzureFileCopy@6
+      displayName: StorageAccountFileTransfer
+      inputs:
+        SourcePath: '$(Build.SourcesDirectory)\Azure-devops-class1.txt'
+        azureSubscription: 'Test-practice'
+        Destination: 'AzureBlob'
+        storage: '$(storageaccountname)'
+        ContainerName: '$(storagecontainername)'
