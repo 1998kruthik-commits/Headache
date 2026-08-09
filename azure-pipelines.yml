@@ -1,0 +1,24 @@
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+
+- checkout: self
+
+- task: SonarQubePrepare@7
+  inputs:
+    SonarQube: 'SonarQube-VM2'
+    scannerMode: 'cli'
+    configMode: 'manual'
+    cliProjectKey: 'test-sonarqube'
+    cliProjectName: 'Test SonarQube Connection'
+    cliSources: '.'
+
+- task: SonarQubeAnalyze@7
+
+- task: SonarQubePublish@7
+  inputs:
+    pollingTimeoutSec: '300'
