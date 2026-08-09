@@ -1,6 +1,6 @@
-trigger:
-  branches:
-    include:
+##trigger:
+  ##branches:
+   ## include:
       - Dev
 
 ##schedules:
@@ -11,12 +11,12 @@ trigger:
       - Dev
   always: true
 
-pool:
+##pool:
   name: project_test
   demands:
     - Agent.Name -equals Test
 
-steps:
+##steps:
 - powershell: |
     Write-Host "Scheduled pipeline execution"
     Write-Host "Current Date and Time:"
