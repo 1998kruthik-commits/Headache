@@ -7,7 +7,7 @@ pool:
 
 variables:
 
-  azureServiceConnection: 'azure-terraform-sc'
+  azureServiceConnection: 'terraform-azure'
 
   backendResourceGroup: 'RG1'
   backendStorageAccount: 'testpractice1'
