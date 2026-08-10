@@ -11,3 +11,12 @@ steps:
 - script: |
     terraform --version
   displayName: 'Check Terraform'
+
+- task: AzureCLI@2
+  displayName: 'Test Azure Connection'
+  inputs:
+    azureSubscription: 'terraform-azure'
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    inlineScript: |
+      az account show
