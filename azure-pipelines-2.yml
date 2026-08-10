@@ -1,0 +1,13 @@
+trigger:
+- main
+
+pool:
+  name: Multi_agent
+  demands:
+  - Agent.Name -equals Agent2
+
+steps:
+
+- script: |
+    terraform --version
+  displayName: 'Check Terraform'
