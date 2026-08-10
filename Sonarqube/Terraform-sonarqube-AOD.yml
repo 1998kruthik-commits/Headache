@@ -37,7 +37,7 @@ steps:
     cliProjectName: '$(sonarProjectName)'
     cliSources: '.'
     extraProperties: |
-      sonar.branch.name= 'Dev'
+      sonar.branch.name= 
 - task: SonarQubeAnalyze@7
   displayName: 'Run SonarQube Analysis'
 
