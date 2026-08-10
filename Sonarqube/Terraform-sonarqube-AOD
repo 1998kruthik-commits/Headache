@@ -1,0 +1,106 @@
+trigger: none
+
+pool:
+  name: 'Multi_agent'
+  demands:
+  - Agent.Name -equals Agent2
+
+variables:
+
+  azureServiceConnection: 'azure-terraform-sc'
+
+  backendResourceGroup: 'RG1'
+  backendStorageAccount: 'testpractice1'
+  backendContainer: 'testpractice'
+  backendKey: 'terraform.tfstate'
+
+  sonarServiceConnection: 'SonarQube-VM2'
+  sonarProjectKey: 'test-sonarqube'
+  sonarProjectName: 'Test SonarQube Connection'
+
+steps:
+
+- checkout: self
+
+# ==============================
+# SONARQUBE
+# ==============================
+
+- task: SonarQubePrepare@7
+  displayName: 'Prepare SonarQube Analysis'
+  inputs:
+    SonarQube: '$(sonarServiceConnection)'
+    scannerMode: 'cli'
+    configMode: 'manual'
+    cliProjectKey: '$(sonarProjectKey)'
+    cliProjectName: '$(sonarProjectName)'
+    cliSources: '.'
+
+- task: SonarQubeAnalyze@7
+  displayName: 'Run SonarQube Analysis'
+
+- task: SonarQubePublish@7
+  displayName: 'Publish SonarQube Results'
+  inputs:
+    pollingTimeoutSec: '300'
+
+# ==============================
+# TERRAFORM INIT
+# ==============================
+
+- task: AzureCLI@2
+  displayName: 'Terraform Init'
+  inputs:
+    azureSubscription: '$(azureServiceConnection)'
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    workingDirectory: '$(Build.SourcesDirectory)/terraform'
+    inlineScript: |
+
+      echo "Checking Azure CLI..."
+      az --version
+
+      echo "Checking Terraform..."
+      terraform version
+
+      echo "Running Terraform Init..."
+
+      terraform init \
+        -backend-config="resource_group_name=$(backendResourceGroup)" \
+        -backend-config="storage_account_name=$(backendStorageAccount)" \
+        -backend-config="container_name=$(backendContainer)" \
+        -backend-config="key=$(backendKey)"
+
+# ==============================
+# TERRAFORM PLAN
+# ==============================
+
+- task: AzureCLI@2
+  displayName: 'Terraform Plan'
+  inputs:
+    azureSubscription: '$(azureServiceConnection)'
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    workingDirectory: '$(Build.SourcesDirectory)/terraform'
+    inlineScript: |
+
+      echo "Running Terraform Plan..."
+
+      terraform plan
+
+# ==============================
+# TERRAFORM APPLY
+# ==============================
+
+- task: AzureCLI@2
+  displayName: 'Terraform Apply'
+  inputs:
+    azureSubscription: '$(azureServiceConnection)'
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    workingDirectory: '$(Build.SourcesDirectory)/terraform'
+    inlineScript: |
+
+      echo "Running Terraform Apply..."
+
+      terraform apply -auto-approve
