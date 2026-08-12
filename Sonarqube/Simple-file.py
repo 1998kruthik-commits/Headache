@@ -38,3 +38,16 @@ for i in range(1, number + 1):
     factorial *= i
 
 print("Factorial:", factorial)
+
+------------------------------------------------------------
+
+def add(a, b):
+    return a + b
+
+
+def multiply(a, b):
+    return a * b
+
+
+print("Addition:", add(10, 20))
+print("Multiplication:", multiply(5, 4))
