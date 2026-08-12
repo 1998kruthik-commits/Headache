@@ -75,4 +75,14 @@ class Student:
 student = Student("Kruthik", 25)
 student.display()
 ------------------------------------------------
+import json
+
+student = {
+    "name": "Kruthik",
+    "course": "DevOps",
+    "status": "Active"
+}
+
+print(json.dumps(student, indent=2))
+--------------------------------------------------
 
