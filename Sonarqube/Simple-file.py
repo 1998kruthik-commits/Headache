@@ -23,3 +23,10 @@ name = "Kruthik"
 
 print(f"Hello, {name}!")
 print("Welcome to the Python project.")
+------------------------------------------
+number = 10
+
+if number % 2 == 0:
+    print("The number is even")
+else:
+    print("The number is odd")
