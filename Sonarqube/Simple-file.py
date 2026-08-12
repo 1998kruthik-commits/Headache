@@ -60,3 +60,19 @@ for student in students:
     print(student)
 
 print("Total students:", len(students))
+
+---------------------------------------
+class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def display(self):
+        print("Name:", self.name)
+        print("Age:", self.age)
+
+
+student = Student("Kruthik", 25)
+student.display()
+------------------------------------------------
+
