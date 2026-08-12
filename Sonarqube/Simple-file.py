@@ -51,3 +51,12 @@ def multiply(a, b):
 
 print("Addition:", add(10, 20))
 print("Multiplication:", multiply(5, 4))
+----------------------------------------------------------
+students = ["Rahul", "Kruthik", "Anil", "Suresh"]
+
+print("Students:")
+
+for student in students:
+    print(student)
+
+print("Total students:", len(students))
