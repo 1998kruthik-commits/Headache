@@ -4,4 +4,7 @@ def hello():
 
 
 hello()
-hello 16
+pool:
+  name: 'Multi_agent'
+  demands:
+    - Agent.Name -equals Agent2
