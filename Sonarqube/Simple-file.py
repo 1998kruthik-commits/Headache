@@ -4,3 +4,4 @@ def hello():
 
 
 hello()
+hello 2
