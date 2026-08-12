@@ -30,3 +30,11 @@ if number % 2 == 0:
     print("The number is even")
 else:
     print("The number is odd")
+    -----------------------------------------------
+    number = 5
+factorial = 1
+
+for i in range(1, number + 1):
+    factorial *= i
+
+print("Factorial:", factorial)
