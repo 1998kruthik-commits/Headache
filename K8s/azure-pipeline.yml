@@ -14,4 +14,4 @@ steps:
     azureSubscriptionConnection: Test-practice
     azureResourceGroup: RG1
     kubernetesCluster: ADO
-    manifests: deployment.yaml
+    manifests: K8s/deployment.yaml
