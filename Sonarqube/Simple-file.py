@@ -17,3 +17,9 @@ print("Addition:", a + b)
 print("Subtraction:", a - b)
 print("Multiplication:", a * b)
 print("Division:", a / b)
+------------------------
+
+name = "Kruthik"
+
+print(f"Hello, {name}!")
+print("Welcome to the Python project.")
