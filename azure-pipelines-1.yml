@@ -1,6 +1,5 @@
 
-trigger:
-- main
+trigger: none
 
 pool:
   name: 'Multi_agent'
