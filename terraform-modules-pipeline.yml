@@ -14,11 +14,12 @@ variables:
   backendContainer: 'testpractice'
   backendKey: 'terraform.tfstate'
 
-stages:
 
 # =====================================================
 # INIT
 # =====================================================
+
+stages:
 
 - stage: Init
   displayName: 'Terraform Init'
@@ -64,26 +65,51 @@ stages:
 
 
 # =====================================================
-# PLAN
+# PLAN + SONARQUBE
 # =====================================================
 
 - stage: Plan
-  displayName: 'Terraform Plan'
+  displayName: 'Terraform Plan + SonarQube'
   dependsOn: Init
 
   jobs:
   - job: PlanJob
-    displayName: 'Terraform Plan Job'
+    displayName: 'Terraform Plan and SonarQube Analysis'
 
     steps:
 
     - checkout: self
+
+
+    # =================================================
+    # DOWNLOAD TERRAFORM FILES
+    # =================================================
 
     - task: DownloadPipelineArtifact@2
       displayName: 'Download Terraform Files'
       inputs:
         artifact: 'terraform-files'
         path: '$(Pipeline.Workspace)/terraform'
+
+
+    # =================================================
+    # SONARQUBE PREPARE
+    # =================================================
+
+    - task: SonarQubePrepare@7
+      displayName: 'Prepare SonarQube Analysis'
+      inputs:
+        SonarQube: 'SonarQube-VM2'
+        scannerMode: 'cli'
+        configMode: 'manual'
+        cliProjectKey: 'headache-master'
+        cliProjectName: 'Headache-Master'
+        cliSources: '$(Build.SourcesDirectory)'
+
+
+    # =================================================
+    # TERRAFORM INIT + VALIDATE + PLAN
+    # =================================================
 
     - task: AzureCLI@2
       displayName: 'Terraform Plan'
@@ -103,12 +129,32 @@ stages:
             -backend-config="use_azuread_auth=true"
 
           echo "Running Terraform Validate..."
+
           terraform validate
 
           echo "Running Terraform Plan..."
+
           terraform plan
 
           echo "Terraform Plan completed."
+
+
+    # =================================================
+    # SONARQUBE ANALYSIS
+    # =================================================
+
+    - task: SonarQubeAnalyze@7
+      displayName: 'Run SonarQube Analysis'
+
+
+    # =================================================
+    # SONARQUBE QUALITY GATE
+    # =================================================
+
+    - task: SonarQubePublish@7
+      displayName: 'Publish SonarQube Quality Gate'
+      inputs:
+        pollingTimeoutSec: '300'
 
 
 # =====================================================
@@ -132,6 +178,7 @@ stages:
       inputs:
         artifact: 'terraform-files'
         path: '$(Pipeline.Workspace)/terraform'
+
 
     - task: AzureCLI@2
       displayName: 'Terraform Apply'
