@@ -1,0 +1,30 @@
+trigger: none
+
+pool:
+  name: 'Multi_agent'
+  demands:
+  - Agent.Name -equals Agent2
+
+stages:
+- stage: stage1
+  displayName: copy-files
+
+  jobs:
+  - deployment: test_deployment
+    displayName: copy-file approval task
+
+    environment: Devop-Env
+
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - checkout: self
+          - task: AzureFileCopy@6
+            displayName: Storageaccount
+            inputs:
+              SourcePath: '$(Build.SourcesDirectory)**/*.pdf;**/*.txt'
+              azureSubscription: 'Test-practice'
+              Destination: AzureBlob
+              storage: testpractice1
+              ContainerName: testpractice  
