@@ -20,11 +20,11 @@ steps:
     cliProjectKey: 'headache-master'
     cliProjectName: 'Headache-Master'
     cliSources: '.'
-    extraProperties: |
-      sonar.branch.name=
 
 - task: SonarQubeAnalyze@7
+  displayName: 'Run SonarQube Analysis'
 
 - task: SonarQubePublish@7
+  displayName: 'Publish SonarQube Results'
   inputs:
     pollingTimeoutSec: '300'
