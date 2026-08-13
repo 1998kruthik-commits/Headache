@@ -1,7 +1,4 @@
-//trigger:
-  //branches:
-   // include:
-      - Dev
+//trigger: none
 
 //schedules:
 //- cron: "* 10 * * *"
