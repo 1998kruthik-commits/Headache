@@ -3,7 +3,7 @@ trigger: none
 pool:
   name: 'Multi_agent'
   demands:
-  - Agent.Name -equals Agent2
+    - Agent.Name -equals Agent2
 
 steps:
 
