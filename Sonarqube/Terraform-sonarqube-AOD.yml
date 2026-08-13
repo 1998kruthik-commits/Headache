@@ -1,0 +1,63 @@
+trigger: none
+
+pool:
+  name: 'Multi_agent'
+  demands:
+    - Agent.Name -equals Agent2
+
+variables:
+  azureServiceConnection: 'terraform-azure'
+
+  backendResourceGroup: 'RG1'
+  backendStorageAccount: 'testpractice1'
+  backendContainer: 'testpractice'
+  backendKey: 'terraform.tfstate'
+
+steps:
+
+- checkout: self
+
+- task: AzureCLI@2
+  displayName: 'Terraform Init'
+  inputs:
+    azureSubscription: '$(azureServiceConnection)'
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    workingDirectory: '$(Build.SourcesDirectory)/terraform'
+    inlineScript: |
+
+      echo "Azure account:"
+      az account show -o table
+
+      echo "Terraform version:"
+      terraform version
+
+      echo "Terraform Init:"
+      terraform init \
+        -backend-config="resource_group_name=$(backendResourceGroup)" \
+        -backend-config="storage_account_name=$(backendStorageAccount)" \
+        -backend-config="container_name=$(backendContainer)" \
+        -backend-config="key=$(backendKey)"
+
+- task: AzureCLI@2
+  displayName: 'Terraform Validate'
+  inputs:
+    azureSubscription: '$(azureServiceConnection)'
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    workingDirectory: '$(Build.SourcesDirectory)/terraform'
+    inlineScript: |
+
+      terraform validate
+
+- task: AzureCLI@2
+  displayName: 'Terraform Plan'
+  inputs:
+    azureSubscription: '$(azureServiceConnection)'
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    workingDirectory: '$(Build.SourcesDirectory)/terraform'
+    inlineScript: |
+
+      echo "Running Terraform Plan..."
+      terraform plan

@@ -1,0 +1,16 @@
+//trigger: none
+
+pool:
+  name: project_test
+  demands:
+    - Agent.Name -equals Test
+
+steps:
+- task: AzureFileCopy@6
+  displayName: 'Copy Folder to Azure Blob Storage'
+  inputs:
+    SourcePath: '$(Build.SourcesDirectory)'
+    azureSubscription: 'Test-practice'
+    Destination: 'AzureBlob'
+    storage: 'testpractice1'
+    ContainerName: 'testpractice'
