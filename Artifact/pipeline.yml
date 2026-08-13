@@ -1,0 +1,23 @@
+trigger:
+- Master
+
+pool:
+  name: 'project_test'
+
+steps:
+
+- script: |
+    echo "pipeline:"
+    dir "$(Build.SourcesDirectory)\Artifact"
+
+    mkdir "$(Build.ArtifactStagingDirectory)\website"
+
+    copy "$(Build.SourcesDirectory)\Artifact\index.html" "$(Build.ArtifactStagingDirectory)\website\index.html"
+  displayName: 'Prepare website'
+
+- task: PublishBuildArtifacts@1
+  displayName: 'Publish Artifact'
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)\website'
+    ArtifactName: 'website'
+    publishLocation: 'Container'
