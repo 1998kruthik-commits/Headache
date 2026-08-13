@@ -1,8 +1,8 @@
-##//trigger: none
+trigger: none
 
-##schedules:
-##- cron: "* 10 * * *"
- // displayName: "Run Every Minute"
+schedules:
+- cron: "* 10 * * *"
+displayName: "Run Every Minute"
   branches:
     include:
       - Dev
