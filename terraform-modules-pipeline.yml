@@ -1,5 +1,4 @@
-trigger:
-- Master
+trigger:none
 
 pool:
   name: 'Multi_agent'
