@@ -1,7 +1,7 @@
 trigger: none
 
 pool:
-  name: 'Multi_agent'
+  name: 'project_test'
 
 stages:
 - stage: stage1
