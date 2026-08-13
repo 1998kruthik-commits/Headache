@@ -3,20 +3,25 @@ trigger:
 - main
 
 pool:
-  vmImage: ubuntu-latest
+  name: 'Multi_agent'
+  demands:
+  - Agent.Name -equals Agent2
 
 steps:
 
 - checkout: self
 
 - task: SonarQubePrepare@7
+  displayName: 'Prepare SonarQube Analysis'
   inputs:
     SonarQube: 'SonarQube-VM2'
     scannerMode: 'cli'
     configMode: 'manual'
-    cliProjectKey: 'test-sonarqube'
-    cliProjectName: 'Test SonarQube Connection'
+    cliProjectKey: 'headache-master'
+    cliProjectName: 'Headache-Master'
     cliSources: '.'
+    extraProperties: |
+      sonar.branch.name=
 
 - task: SonarQubeAnalyze@7
 
