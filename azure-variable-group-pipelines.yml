@@ -3,7 +3,7 @@ trigger: none
 pool:
   name: project_test
   demands:
-    - Agent.Name -equals Test
+    - Agent.Name -equals Agent1
 
 variables:
 - group: Test1
