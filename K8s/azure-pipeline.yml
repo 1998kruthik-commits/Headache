@@ -1,0 +1,17 @@
+trigger: none
+
+pool:
+  name: Multi_agent
+  demands:
+  - Agent.Name -equals Agent2
+
+steps:
+- task: KubernetesManifest@1
+  displayName: Deploy to AKS
+  inputs:
+    action: deploy
+    connectionType: azureResourceManager
+    azureSubscriptionConnection: Test-practice
+    azureResourceGroup: RG1
+    kubernetesCluster: ADO
+    manifests: K8s/deployment.yaml
