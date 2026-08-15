@@ -1,0 +1,26 @@
+trigger: none
+
+pool:
+  name: project_test
+
+variables:
+  storageaccountname: testpractice1
+  storagecontainername: testpractice1
+
+stages:
+- stage: CopyStage
+  displayName: Copy Files to Azure Blob
+
+  jobs:
+  - job: AzureBlobCopyJob
+    displayName: Copy File
+
+    steps:
+    - task: AzureFileCopy@6
+      displayName: StorageAccountFileTransfer
+      inputs:
+        SourcePath: 'file.txt'
+        azureSubscription: 'Test-practice'
+        Destination: AzureBlob
+        storage: '$(storageaccountname)'
+        ContainerName: '$(storagecontainername)'

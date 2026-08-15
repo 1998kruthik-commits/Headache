@@ -1,0 +1,79 @@
+Date:03/08/2026
+Azure Devops - calss 6
+.........................................
+
+Task: Link a keyvault to azure devops variable group and run the pipeline
+...........................
+Azure keyvault:
+
+Azure key is used to securely store and manage sensitive information such as passwords, secrets,certificates so
+application can access them safely without hardcoding them in code or configuration files..
+
+Secret: A hidden value such as passswprd, connection string or APi key used by an application
+
+certificate:A certificate is a digital ID card that proves the identity of a website,application or server
+
+Key: A special code used to lock (encrypt) and unlock (decrypt) sensitive date
+
+........................................
+
+How to create a keyvault in azure portal
+
+Go to poratl-keyvault-select subscription and rg
+
+Soft delete: Allows to recover deleted keys,secrets,certificates before the end of retention period
+Note: By default retention period is 90 days
+
+Purge protection:
+It will prevent permanent deletion (purging) of deleted keys/serets/certificates before the
+end of retention period
+It adds additional layer of protection to ensure critical data should not be removed permanently
+
+
+........................
+Permission level:
+
+1. RBAC: RBAC controls key vault access using roles and permissions..
+
+ex: User A can read secrets
+    User B can create secrets
+
+2. Access Policy: Access policy are configured directly inside the keyvault
+   Ex: User A can read secrets
+       User B can create secrets
+
+.................................
+
+In the kyvault--access policy-create a new access policy
+Provide the required permissions to your SP
+................................................
+
+In the keyvault- IAM- add role assignment-
+search for "keyvault secret officer"
+assign this role to your SP --create
+
+....................................
+
+Yaml:
+
+Yaml based pipeline in azure devops ia a pipeline where all build and deploy steps are written as a code in .yml file and
+store it in repo..
+
+
+.....................................
+Trigger - how to run the pipeline (manuall/automatic)
+
+syntax:
+trigger: none
+
+note:Tigger:none disables automatic trigger (we need to run pipeline manually)
+
+
+Syntax:
+
+trigger:
+- main
+
+Note: Pipeline will run automatically when the code is committed to main branch
+
+........................................................
