@@ -40,8 +40,6 @@ stages:
         workingDirectory: '$(Build.SourcesDirectory)/terraform'
         inlineScript: |
 
-          set -euo pipefail
-
           echo "======================================"
           echo "Checking Azure CLI"
           echo "======================================"
@@ -93,6 +91,11 @@ stages:
 
     - checkout: self
 
+
+    # =================================================
+    # DOWNLOAD TERRAFORM FILES
+    # =================================================
+
     - task: DownloadPipelineArtifact@2
       displayName: 'Download Terraform Files'
       inputs:
@@ -105,6 +108,7 @@ stages:
     # =================================================
 
     - bash: |
+
         echo "======================================"
         echo "Terraform files downloaded:"
         echo "======================================"
@@ -135,6 +139,7 @@ stages:
 
           terraform version
 
+
           echo "======================================"
           echo "Running Terraform Init"
           echo "======================================"
@@ -146,17 +151,20 @@ stages:
             -backend-config="key=$(backendKey)" \
             -backend-config="use_azuread_auth=true"
 
+
           echo "======================================"
           echo "Running Terraform Validate"
           echo "======================================"
 
           terraform validate
 
+
           echo "======================================"
           echo "Running Terraform Plan"
           echo "======================================"
 
           terraform plan
+
 
           echo "======================================"
           echo "Terraform Plan completed"
@@ -179,6 +187,11 @@ stages:
 
     - checkout: self
 
+
+    # =================================================
+    # DOWNLOAD TERRAFORM FILES
+    # =================================================
+
     - task: DownloadPipelineArtifact@2
       displayName: 'Download Terraform Files'
       inputs:
@@ -191,6 +204,7 @@ stages:
     # =================================================
 
     - bash: |
+
         echo "======================================"
         echo "Terraform files downloaded:"
         echo "======================================"
@@ -221,6 +235,7 @@ stages:
 
           terraform version
 
+
           echo "======================================"
           echo "Running Terraform Init"
           echo "======================================"
@@ -232,11 +247,13 @@ stages:
             -backend-config="key=$(backendKey)" \
             -backend-config="use_azuread_auth=true"
 
+
           echo "======================================"
           echo "Running Terraform Apply"
           echo "======================================"
 
           terraform apply -auto-approve
+
 
           echo "======================================"
           echo "Terraform Apply completed"
