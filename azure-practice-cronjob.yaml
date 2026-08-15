@@ -1,6 +1,6 @@
-trigger: none
+#trigger: none
 
-schedules:
+#schedules:
 - cron: "* 10 * * *"
 displayName: "Run Every Minute"
   branches:
