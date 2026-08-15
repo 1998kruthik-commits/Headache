@@ -15,7 +15,7 @@ stages:
     - task: AzureFileCopy@6
       displayName: StorageAccountFileTransfer
       inputs:
-        SourcePath: 'deliverables.docx'
+        SourcePath: '$(Build.SourcesDirectory)\deliverables.docx'
         azureSubscription: 'Test-practice'
         Destination: AzureBlob
         storage: '$(storageaccountname)'
