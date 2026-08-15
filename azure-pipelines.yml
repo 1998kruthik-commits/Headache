@@ -1,9 +1,7 @@
-//trigger: none
+trigger: none
 
 pool:
   name: project_test
-  demands:
-    - Agent.Name -equals Test
 
 steps:
 - task: AzureFileCopy@6
