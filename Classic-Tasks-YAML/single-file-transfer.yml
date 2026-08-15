@@ -1,9 +1,0 @@
-steps:
-- task: AzureFileCopy@6
-  displayName: 'AzureBlob File Copy'
-  inputs:
-    SourcePath: '$(Build.SourcesDirectory)/*.pdf'
-    azureSubscription: 'Test-practice'
-    Destination: AzureBlob
-    storage: testpractice1
-    ContainerName: testpractice
