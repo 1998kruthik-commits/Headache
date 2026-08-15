@@ -1,9 +1,9 @@
-##trigger:none
+trigger: none
 
 pool:
   name: 'Multi_agent'
   demands:
-  - Agent.Name -equals Agent2
+    - Agent.Name -equals Agent2
 
 variables:
   azureServiceConnection: 'terraform-azure'
@@ -39,13 +39,22 @@ stages:
         scriptLocation: 'inlineScript'
         workingDirectory: '$(Build.SourcesDirectory)/terraform'
         inlineScript: |
-          echo "Checking Azure CLI..."
+
+          echo "======================================"
+          echo "Checking Azure CLI"
+          echo "======================================"
+
           az --version
 
-          echo "Checking Terraform..."
+          echo "======================================"
+          echo "Checking Terraform"
+          echo "======================================"
+
           terraform version
 
-          echo "Running Terraform Init..."
+          echo "======================================"
+          echo "Running Terraform Init"
+          echo "======================================"
 
           terraform init -reconfigure \
             -backend-config="resource_group_name=$(backendResourceGroup)" \
@@ -54,7 +63,10 @@ stages:
             -backend-config="key=$(backendKey)" \
             -backend-config="use_azuread_auth=true"
 
-          echo "Terraform Init completed."
+          echo "======================================"
+          echo "Terraform Init completed"
+          echo "======================================"
+
 
     - task: PublishPipelineArtifact@1
       displayName: 'Publish Terraform Files'
@@ -92,6 +104,20 @@ stages:
 
 
     # =================================================
+    # SHOW TERRAFORM FILES
+    # =================================================
+
+    - bash: |
+        echo "======================================"
+        echo "Terraform files downloaded:"
+        echo "======================================"
+
+        find "$(Pipeline.Workspace)/terraform" -maxdepth 3 -type f -print
+
+      displayName: 'Verify Terraform Files'
+
+
+    # =================================================
     # SONARQUBE PREPARE
     # =================================================
 
@@ -103,7 +129,7 @@ stages:
         configMode: 'manual'
         cliProjectKey: 'headache-master'
         cliProjectName: 'Headache-Master'
-        cliSources: '$(Build.SourcesDirectory)'
+        cliSources: '$(Pipeline.Workspace)/terraform'
 
 
     # =================================================
@@ -118,7 +144,17 @@ stages:
         scriptLocation: 'inlineScript'
         workingDirectory: '$(Pipeline.Workspace)/terraform'
         inlineScript: |
-          echo "Running Terraform Init again..."
+
+          echo "======================================"
+          echo "Terraform Version"
+          echo "======================================"
+
+          terraform version
+
+
+          echo "======================================"
+          echo "Running Terraform Init"
+          echo "======================================"
 
           terraform init -reconfigure \
             -backend-config="resource_group_name=$(backendResourceGroup)" \
@@ -127,15 +163,24 @@ stages:
             -backend-config="key=$(backendKey)" \
             -backend-config="use_azuread_auth=true"
 
-          echo "Running Terraform Validate..."
+
+          echo "======================================"
+          echo "Running Terraform Validate"
+          echo "======================================"
 
           terraform validate
 
-          echo "Running Terraform Plan..."
+
+          echo "======================================"
+          echo "Running Terraform Plan"
+          echo "======================================"
 
           terraform plan
 
-          echo "Terraform Plan completed."
+
+          echo "======================================"
+          echo "Terraform Plan completed"
+          echo "======================================"
 
 
     # =================================================
@@ -172,12 +217,35 @@ stages:
 
     - checkout: self
 
+
+    # =================================================
+    # DOWNLOAD TERRAFORM FILES
+    # =================================================
+
     - task: DownloadPipelineArtifact@2
       displayName: 'Download Terraform Files'
       inputs:
         artifact: 'terraform-files'
         path: '$(Pipeline.Workspace)/terraform'
 
+
+    # =================================================
+    # SHOW TERRAFORM FILES
+    # =================================================
+
+    - bash: |
+        echo "======================================"
+        echo "Terraform files downloaded:"
+        echo "======================================"
+
+        find "$(Pipeline.Workspace)/terraform" -maxdepth 3 -type f -print
+
+      displayName: 'Verify Terraform Files'
+
+
+    # =================================================
+    # TERRAFORM APPLY
+    # =================================================
 
     - task: AzureCLI@2
       displayName: 'Terraform Apply'
@@ -187,7 +255,17 @@ stages:
         scriptLocation: 'inlineScript'
         workingDirectory: '$(Pipeline.Workspace)/terraform'
         inlineScript: |
-          echo "Running Terraform Init..."
+
+          echo "======================================"
+          echo "Terraform Version"
+          echo "======================================"
+
+          terraform version
+
+
+          echo "======================================"
+          echo "Running Terraform Init"
+          echo "======================================"
 
           terraform init -reconfigure \
             -backend-config="resource_group_name=$(backendResourceGroup)" \
@@ -196,8 +274,14 @@ stages:
             -backend-config="key=$(backendKey)" \
             -backend-config="use_azuread_auth=true"
 
-          echo "Running Terraform Apply..."
+
+          echo "======================================"
+          echo "Running Terraform Apply"
+          echo "======================================"
 
           terraform apply -auto-approve
 
-          echo "Terraform Apply completed."
+
+          echo "======================================"
+          echo "Terraform Apply completed"
+          echo "======================================"
