@@ -1,7 +1,9 @@
 trigger: none
 
 pool:
-  name: 'project_test'
+  name: Multi_agent
+  demands:
+  - Agent.Name -equals Agent2
 
 variables:
   azureServiceConnection: 'Test-practice'
