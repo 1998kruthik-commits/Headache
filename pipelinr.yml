@@ -1,0 +1,23 @@
+trigger: none
+
+pool:
+  name: 'Multi_agent'
+  demands:
+    - Agent.Name -equals Agent2
+
+steps:
+
+# Just verify Java version (optional but helpful)
+- script: java -version
+  displayName: 'Check Java Version'
+
+# Build with Maven
+- script: mvn clean package
+  displayName: 'Build with Maven'
+
+# Publish the generated jar
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(System.DefaultWorkingDirectory)/target'
+    ArtifactName: 'drop'
+    publishLocation: 'Container'
