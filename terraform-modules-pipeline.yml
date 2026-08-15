@@ -40,6 +40,8 @@ stages:
         workingDirectory: '$(Build.SourcesDirectory)/terraform'
         inlineScript: |
 
+          set -euo pipefail
+
           echo "======================================"
           echo "Checking Azure CLI"
           echo "======================================"
@@ -125,12 +127,13 @@ stages:
         workingDirectory: '$(Pipeline.Workspace)/terraform'
         inlineScript: |
 
+          set -euo pipefail
+
           echo "======================================"
           echo "Terraform Version"
           echo "======================================"
 
           terraform version
-
 
           echo "======================================"
           echo "Running Terraform Init"
@@ -143,20 +146,17 @@ stages:
             -backend-config="key=$(backendKey)" \
             -backend-config="use_azuread_auth=true"
 
-
           echo "======================================"
           echo "Running Terraform Validate"
           echo "======================================"
 
           terraform validate
 
-
           echo "======================================"
           echo "Running Terraform Plan"
           echo "======================================"
 
           terraform plan
-
 
           echo "======================================"
           echo "Terraform Plan completed"
@@ -213,12 +213,13 @@ stages:
         workingDirectory: '$(Pipeline.Workspace)/terraform'
         inlineScript: |
 
+          set -euo pipefail
+
           echo "======================================"
           echo "Terraform Version"
           echo "======================================"
 
           terraform version
-
 
           echo "======================================"
           echo "Running Terraform Init"
@@ -231,13 +232,11 @@ stages:
             -backend-config="key=$(backendKey)" \
             -backend-config="use_azuread_auth=true"
 
-
           echo "======================================"
           echo "Running Terraform Apply"
           echo "======================================"
 
           terraform apply -auto-approve
-
 
           echo "======================================"
           echo "Terraform Apply completed"
