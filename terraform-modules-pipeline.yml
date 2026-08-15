@@ -6,7 +6,7 @@ pool:
     - Agent.Name -equals Agent2
 
 variables:
-  azureServiceConnection: 'terraform-azure'
+  azureServiceConnection: 'Test-practice'
 
   backendResourceGroup: 'RG1'
   backendStorageAccount: 'testpractice1'
