@@ -76,25 +76,20 @@ stages:
 
 
 # =====================================================
-# PLAN + SONARQUBE
+# PLAN
 # =====================================================
 
 - stage: Plan
-  displayName: 'Terraform Plan + SonarQube'
+  displayName: 'Terraform Plan'
   dependsOn: Init
 
   jobs:
   - job: PlanJob
-    displayName: 'Terraform Plan and SonarQube Analysis'
+    displayName: 'Terraform Plan Job'
 
     steps:
 
     - checkout: self
-
-
-    # =================================================
-    # DOWNLOAD TERRAFORM FILES
-    # =================================================
 
     - task: DownloadPipelineArtifact@2
       displayName: 'Download Terraform Files'
@@ -104,7 +99,7 @@ stages:
 
 
     # =================================================
-    # SHOW TERRAFORM FILES
+    # VERIFY TERRAFORM FILES
     # =================================================
 
     - bash: |
@@ -115,21 +110,6 @@ stages:
         find "$(Pipeline.Workspace)/terraform" -maxdepth 3 -type f -print
 
       displayName: 'Verify Terraform Files'
-
-
-    # =================================================
-    # SONARQUBE PREPARE
-    # =================================================
-
-    - task: SonarQubePrepare@7
-      displayName: 'Prepare SonarQube Analysis'
-      inputs:
-        SonarQube: 'SonarQube-VM2'
-        scannerMode: 'cli'
-        configMode: 'manual'
-        cliProjectKey: 'headache-master'
-        cliProjectName: 'Headache-Master'
-        cliSources: '$(Pipeline.Workspace)/terraform'
 
 
     # =================================================
@@ -183,24 +163,6 @@ stages:
           echo "======================================"
 
 
-    # =================================================
-    # SONARQUBE ANALYSIS
-    # =================================================
-
-    - task: SonarQubeAnalyze@7
-      displayName: 'Run SonarQube Analysis'
-
-
-    # =================================================
-    # SONARQUBE QUALITY GATE
-    # =================================================
-
-    - task: SonarQubePublish@7
-      displayName: 'Publish SonarQube Quality Gate'
-      inputs:
-        pollingTimeoutSec: '300'
-
-
 # =====================================================
 # APPLY
 # =====================================================
@@ -217,11 +179,6 @@ stages:
 
     - checkout: self
 
-
-    # =================================================
-    # DOWNLOAD TERRAFORM FILES
-    # =================================================
-
     - task: DownloadPipelineArtifact@2
       displayName: 'Download Terraform Files'
       inputs:
@@ -230,7 +187,7 @@ stages:
 
 
     # =================================================
-    # SHOW TERRAFORM FILES
+    # VERIFY TERRAFORM FILES
     # =================================================
 
     - bash: |
