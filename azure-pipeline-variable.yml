@@ -1,0 +1,28 @@
+trigger: none
+
+pool:
+  name: project_test
+
+stages:
+- stage: CopyStage
+  displayName: Copy Files to Azure Blob
+
+  jobs:
+  - deployment: AzureBlobCopyDeployment
+    displayName: Copy File to Azure Blob
+
+    environment: prod-approve-batch13
+
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - task: AzureFileCopy@6
+            displayName: StorageAccountFileTransfer
+            inputs:
+              SourcePath: 'file.txt'
+              azureSubscription: 'Test-practice'
+              Destination: AzureBlob
+              storage: 'testpractice1'
+              ContainerName: 'testpractice1'
+
