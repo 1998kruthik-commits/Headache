@@ -1,0 +1,70 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>demo</groupId>
+    <artifactId>simple-app</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>simple-app</name>
+    <description>Simple Maven App deployed to Azure Artifacts</description>
+
+    <!-- Azure Artifacts Repository (for downloading dependencies) -->
+    <repositories>
+        <repository>
+            <id>artifact</id>
+            <url>https://pkgs.dev.azure.com/chethu8055/Headache/_packaging/artifact/maven/v1</url>
+            <releases>
+              <enabled>true</enabled>
+            </releases>
+            <snapshots>
+              <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+
+    <build>
+        <!-- Compile from root folder -->
+        <sourceDirectory>${project.basedir}</sourceDirectory>
+
+        <plugins>
+            <!-- Java Compiler Plugin -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>17</source>
+                    <target>17</target>
+                </configuration>
+            </plugin>
+
+            <!-- Create executable JAR -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>App</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!-- Required for mvn deploy (Publishing to Azure Artifacts) -->
+    <distributionManagement>
+        <repository>
+            <id>rk-test</id>
+            <url>https://pkgs.dev.azure.com/chethu8055/Headache/_packaging/artifact/maven/v1</url>
+        </repository>
+    </distributionManagement>
+
+</project>
