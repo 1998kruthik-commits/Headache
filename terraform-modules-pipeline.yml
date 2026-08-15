@@ -40,6 +40,8 @@ stages:
         workingDirectory: '$(Build.SourcesDirectory)/terraform'
         inlineScript: |
 
+          set -euo pipefail
+
           echo "======================================"
           echo "Checking Azure CLI"
           echo "======================================"
@@ -119,7 +121,7 @@ stages:
 
 
     # =================================================
-    # TERRAFORM INIT + VALIDATE + PLAN
+    # TERRAFORM INIT + PERMISSION FIX + VALIDATE + PLAN
     # =================================================
 
     - task: AzureCLI@2
@@ -150,6 +152,24 @@ stages:
             -backend-config="container_name=$(backendContainer)" \
             -backend-config="key=$(backendKey)" \
             -backend-config="use_azuread_auth=true"
+
+
+          echo "======================================"
+          echo "Fixing Terraform Provider Permissions"
+          echo "======================================"
+
+          if [ -d ".terraform/providers" ]; then
+            find .terraform/providers \
+              -type f \
+              -name "terraform-provider-*" \
+              -exec chmod +x {} \;
+          fi
+
+          echo "Provider permissions:"
+          find .terraform/providers \
+            -type f \
+            -name "terraform-provider-*" \
+            -exec ls -l {} \;
 
 
           echo "======================================"
@@ -215,7 +235,7 @@ stages:
 
 
     # =================================================
-    # TERRAFORM APPLY
+    # TERRAFORM INIT + PERMISSION FIX + APPLY
     # =================================================
 
     - task: AzureCLI@2
@@ -246,6 +266,24 @@ stages:
             -backend-config="container_name=$(backendContainer)" \
             -backend-config="key=$(backendKey)" \
             -backend-config="use_azuread_auth=true"
+
+
+          echo "======================================"
+          echo "Fixing Terraform Provider Permissions"
+          echo "======================================"
+
+          if [ -d ".terraform/providers" ]; then
+            find .terraform/providers \
+              -type f \
+              -name "terraform-provider-*" \
+              -exec chmod +x {} \;
+          fi
+
+          echo "Provider permissions:"
+          find .terraform/providers \
+            -type f \
+            -name "terraform-provider-*" \
+            -exec ls -l {} \;
 
 
           echo "======================================"
